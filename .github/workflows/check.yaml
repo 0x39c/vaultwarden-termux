@@ -29,6 +29,12 @@ jobs:
             | jq -r '.tag_name')
       
           echo "Latest version: $VERSION"
+
+          if [ -z "$VERSION" ] || [ "$VERSION" = "null" ]; then
+            echo "::warning::Failed to get latest Vaultwarden version"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
       
           OLD_VERSION=$(cat .upstream-version 2>/dev/null || echo "")
       
